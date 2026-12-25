@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plants">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#14573a">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>House plants</title>
+<style>
+:root{--bg:#f3f7f2;--card:#fff;--ink:#13261b;--soft:#526459;--line:#d9e3da;--fill:#e6eee7;--wall:#14573a;--water:#1463d2;--onwater:#fff;--late:#b0380f;--lateb:#ffe6db;--ok:#17633f;color-scheme:light}
+:root[data-mode=dark]{--bg:#0c1510;--card:#17231c;--ink:#edf5ef;--soft:#a4b8ab;--line:#2a3a30;--fill:#223229;--wall:#0f3a27;--water:#84bbff;--onwater:#04203f;--late:#ffa27d;--lateb:#45200f;--ok:#8fdcb0;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+[hidden]{display:none!important}
+header{background:var(--wall);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 18px}
+.in{max-width:900px;margin:auto}
+.top{display:flex;align-items:center;gap:10px}
+h1{flex:1;font-size:32px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
+.round{width:44px;height:44px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;flex:none;color:#fff}
+.say{margin:6px 0 0;font-size:17px;color:#dcf0e3}
+main{padding:16px 16px calc(110px + env(safe-area-inset-bottom))}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:3px 16px;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--fill);font-weight:600}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.tile{position:relative;background:var(--card);border-radius:18px;overflow:hidden}
+.tile .open{display:block;width:100%;text-align:left}
+.ph{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--fill)}
+.noph{display:grid;place-items:center;color:var(--soft)}
+.tile .t{display:block;padding:10px 12px 13px}
+.tile b{display:block;font-size:17px;line-height:1.2;font-weight:700;overflow-wrap:anywhere;margin-bottom:5px}
+.tile .d{display:flex;justify-content:space-between;gap:6px;font-size:14px;color:var(--soft)}
+.tile .d span:last-child{color:var(--ink);font-weight:600;text-align:right}
+.tag{position:absolute;left:8px;top:8px;border-radius:10px;padding:4px 9px;font-size:14px;font-weight:700;background:var(--lateb);color:var(--late);pointer-events:none}
+.tag.t0{background:var(--water);color:var(--onwater)}
+.wet{position:absolute;right:8px;top:8px;width:48px;height:48px;border-radius:50%;background:var(--water);color:var(--onwater);display:grid;place-items:center;box-shadow:0 2px 8px #0005}
+.wet.done{background:var(--ok);color:var(--bg)}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:0 0 14px}
+.card h2{font-size:19px;margin:0 0 8px;font-weight:700}
+.card p{margin:0 0 10px}
+.soft{color:var(--soft);font-size:15px}
+.late{color:var(--late);font-weight:700}
+.btn{display:block;width:100%;min-height:50px;padding:10px 16px;border-radius:14px;background:var(--fill);font-weight:700;margin-top:10px;text-align:center}
+.pri{background:var(--water);color:var(--onwater)}
+.bad{color:var(--late)}
+.link{color:var(--water);font-weight:700;min-height:44px;padding:0 4px;text-align:left}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero{display:block;width:100%;max-height:62vh;object-fit:cover;border-radius:18px;margin-bottom:14px;background:var(--fill)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+.facts b{display:block;font-size:22px;letter-spacing:-.01em;line-height:1.15}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 16px}
+dt{color:var(--soft)}dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+.log{list-style:none;margin:6px 0 0;padding:0}
+.log li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);min-height:46px}
+.log img{width:64px;height:64px;border-radius:10px;object-fit:cover;margin:8px 0;flex:none}
+.log .g{flex:1}
+.bar{height:10px;border-radius:5px;background:var(--fill);overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:5px}
+.cut{display:flex;gap:14px;align-items:flex-start}
+.cut .ph{width:84px;height:84px;border-radius:14px;flex:none}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:2}
+nav div{display:flex;max-width:900px;margin:auto}
+nav button{flex:1;min-height:58px;font-size:14px;font-weight:600;color:var(--soft);display:grid;place-items:center;align-content:center;gap:2px}
+nav [aria-current=page]{color:var(--ok)}
+dialog{border:0;background:var(--card);color:var(--ink);width:100%;max-width:560px;margin:auto auto 0;border-radius:22px 22px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:25px;line-height:1.15;margin:0;flex:1}
+dialog .top{margin-bottom:8px}
+dialog .round{background:var(--fill);color:var(--ink);font-size:22px}
+label,.lab{display:block;font-weight:600;margin-top:14px}
+input,textarea,select{display:block;width:100%;min-height:48px;margin-top:5px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;font-weight:400}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;text-align:left}
+textarea{min-height:76px;resize:vertical}
+.now{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border-radius:18px;padding:12px 16px;margin-bottom:12px;min-height:60px}.now>span{flex:1}.now b,.now .soft{display:block}
+.tile.on{outline:4px solid var(--water)}.wet.box{pointer-events:none;border:3px solid #fff}.tile:not(.on) .wet.box{background:#0006}
+.picks{padding:8px 14px;gap:10px}.picks button{border-radius:14px;background:var(--fill);color:var(--ink);font-size:16px;min-height:50px}.picks .pri{background:var(--water);color:var(--onwater)}.picks :disabled{opacity:.45}
+.strip{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:3px 16px}.strip button{flex:none;width:132px;text-align:left;font-size:14px;color:var(--soft)}.strip img{display:block;width:132px;height:172px;object-fit:cover;border-radius:12px;margin-bottom:5px}
+.kin{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:7px 0;min-height:60px}.kin .ph{width:52px;height:52px;border-radius:12px;flex:none}.kin b,.kin .soft{display:block}.kin svg{width:26px}.kids{margin-left:25px;padding-left:18px;border-left:2px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-top:1px solid var(--line);font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}details .tip:last-child{margin-bottom:12px}
+.tip{background:var(--fill);border-radius:12px;padding:12px 14px;margin:10px 0 0}
+.tip b{display:block}
+#toast{position:fixed;inset:auto 14px calc(72px + env(safe-area-inset-bottom));max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:10px;min-height:52px;z-index:5}
+#toast span{flex:1;padding:8px 0}#toast button{min-height:44px;padding:0 14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<header><div class="in" id="head"></div></header>
+<main class="in" id="app"></main>
+<nav id="nav" aria-label="Main"></nav>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="load" accept=".json,application/json" hidden>
+<input type="file" id="snap" accept="image/*" hidden>
+<script>
+"use strict";
+/* ---------- 1. STORAGE. Everything stays on this phone. To move the app to a synced store later, replace only this block. ---------- */
+const store = (() => {
+  let p; const open = () => p = p || new Promise((ok, no) => { const r = indexedDB.open("house-plants", 1); r.onupgradeneeded = () => { r.result.createObjectStore("data"); r.result.createObjectStore("photos"); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const run = (mode, fn) => open().then(d => new Promise((ok, no) => { const t = d.transaction(["data", "photos"], mode), out = fn(t); t.oncomplete = () => ok(out && out.result); t.onerror = t.onabort = () => no(t.error || Error("Save failed")); }));
+  return {
+    load: () => run("readonly", t => t.objectStore("data").get("db")),
+    save: d => run("readwrite", t => t.objectStore("data").put(d, "db")),
+    putPhoto: (id, url) => run("readwrite", t => t.objectStore("photos").put(url, id)),
+    dropPhoto: id => run("readwrite", t => t.objectStore("photos").delete(id)),
+    photos: async () => { const k = await run("readonly", t => t.objectStore("photos").getAllKeys()), v = await run("readonly", t => t.objectStore("photos").getAll()); return Object.fromEntries(k.map((x, i) => [x, v[i]])); },
+    replace: (d, ph) => run("readwrite", t => { const s = t.objectStore("photos"); s.clear(); Object.entries(ph).forEach(([k, v]) => s.put(v, k)); return t.objectStore("data").put(d, "db"); })
+  };
+})();
+
+/* ---------- 2. PLANT GUIDE. Winter days between waterings in unglazed clay, by type. Starting estimates; the app adjusts them. ---------- */
+const TYPES = { "African violet": 7, "Aloe": 24, "Arrowhead": 7, "Begonia": 7, "Boston fern": 7, "Cactus": 28, "Chinese evergreen": 7, "Chinese money plant": 7, "Dieffenbachia": 7, "Dracaena": 12, "Echeveria": 21, "English ivy": 7, "Ficus": 7, "Fiddle leaf fig": 8, "Fishbone cactus": 21, "Jade": 24, "Monstera": 7, "Orchid": 8, "Palm": 7, "Peace lily": 6, "Philodendron": 7, "Pothos": 7, "Prayer plant": 6, "Rubber plant": 9, "Snake plant": 24, "Spider plant": 7, "Succulent": 21, "ZZ plant": 24 };
+const DRY = new Set(["Aloe", "Cactus", "Echeveria", "Fishbone cactus", "Jade", "Snake plant", "Succulent", "ZZ plant"]);
+const POTS = { clay: ["Unglazed clay", 1], glazed: ["Glazed ceramic", 2], plastic: ["Plastic", 1.5] };
+/* Growing season dries pots faster, winter slower */
+const season = m => m >= 3 && m <= 8 ? ["Spring and summer", .75] : m === 2 || m === 9 ? ["Between seasons", .9] : ["Fall and winter", 1];
+/* Weeks until roots, usual range, for cuttings */
+const ROOTS = { "Jade": [2, 6, "soil"], "Succulent": [2, 6, "soil"], "Echeveria": [2, 6, "soil"], "Cactus": [3, 8, "soil"], "Fishbone cactus": [3, 8, "soil"], "Aloe": [3, 6, "soil"], "Snake plant": [6, 12, "soil"], "ZZ plant": [8, 24, "soil"] };
+const rootsOf = t => ROOTS[t] || [3, 6, "water"];
+
+/* Care through the year, for the northern hemisphere. "do" items can list your own plants. */
+const YEAR = [
+  ["Rest month", ["Skip fertilizer", "Most plants are resting. Food they can't use builds up as salts in the soil."], ["Dust the leaves", "Wipe big leaves with a damp cloth so they catch what light there is."], ["Watch for dry air", "Heating dries out ferns most. A bathroom or kitchen is kinder to them."]],
+  ["Last quiet month", ["Hold the fertilizer a little longer", "Wait for new growth and longer days."], ["Gather pots and soil", "Repotting season starts next month. A new pot should be only slightly bigger than the old one."]],
+  ["Growth starts", ["Start fertilizing", "Begin when you see new growth, at half strength.", "feed"], ["Repot what has outgrown its pot", "Look for roots coming out of the hole, or soil that dries out very fast.", "repot"], ["Expect to water sooner", "The schedule shortens as days get longer."]],
+  ["Best month to repot", ["Finish repotting", "Slide the plant out. If roots circle the soil, it's time.", "repot"], ["Fertilize", "About once a month, following the label.", "feed"], ["Take cuttings", "They root fastest from now through summer."]],
+  ["Growing fast", ["Fertilize", "About once a month, following the label.", "feed"], ["Take cuttings", "Pothos, arrowhead and philodendron are the easiest."], ["Moving plants outside?", "Do it slowly, starting in shade, once nights stay above 50°F."]],
+  ["Full growth", ["Fertilize", "About once a month, following the label.", "feed"], ["Watch the afternoon sun", "Pale or scorched patches mean a plant is too close to the window."], ["Turn the pots", "A quarter turn at each watering keeps growth even."]],
+  ["Peak heat", ["Check soil more often", "Clay pots can dry out in days."], ["Fertilize", "About once a month, following the label.", "feed"], ["Look under the leaves", "Tiny dots or webbing mean spider mites. Rinse them off."]],
+  ["Late summer", ["Fertilize", "One or two more feeds this year.", "feed"], ["Last easy month for cuttings", "They root more slowly once the days shorten."]],
+  ["Wind down", ["Give the last feed", "Growth slows as the light fades.", "feed"], ["Bring outdoor plants in", "Do it before nights drop below 50°F, and check them for bugs first."]],
+  ["Slow down", ["Stop fertilizing", "Start again in spring."], ["Water less often", "The schedule stretches out from here. Let the top inch dry first."], ["Move plants toward the light", "Windows give much less light by now."]],
+  ["Getting ready for winter", ["Keep plants off cold glass and away from heaters", "Both can brown the leaves."], ["No fertilizer", "Plants are slowing down."], ["Give succulents your sunniest window", "They still need strong light in winter."]],
+  ["Rest month", ["Skip fertilizer", "Start again around March."], ["Feel the soil before you water", "Pots stay wet longer in winter light, and soggy soil rots roots."], ["Watch for dry air", "Heating dries out ferns most. A bathroom or kitchen is kinder to them."]]
+];
+
+/* ---------- 3. DATA ---------- */
+const $ = s => document.querySelector(s), root = document.documentElement;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const day = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const today = () => iso(new Date());
+const plus = (s, n) => { const d = day(s); d.setDate(d.getDate() + Math.round(n)); return iso(d); };
+const gap = (a, b) => Math.round((day(b) - day(a)) / 864e5);
+const okDate = s => typeof s === "string" && /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(day(s));
+const short = s => day(s).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+const nice = s => day(s).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", ...(s.slice(0, 4) !== today().slice(0, 4) && { year: "numeric" }) });
+const n1 = (n, w) => n + " " + w + (n === 1 ? "" : "s");
+let db = { v: 1, plants: [], cuttings: [], backup: null, ready: false }, pics = {};
+
+/* Checks loaded data so a damaged file can't break the app */
+function clean(d) {
+  if (!d || d.app !== "house-plants" || !Array.isArray(d.plants)) throw Error("not ours");
+  const str = (x, n = 1000) => String(x ?? "").slice(0, n), dates = a => [...new Set((Array.isArray(a) ? a : []).filter(okDate))].sort(), id = x => /^[\w-]{1,40}$/.test(x) ? x : uid();
+  const shots = a => (Array.isArray(a) ? a : []).filter(h => h && okDate(h.d)).map(h => ({ id: id(h.id), d: h.d })).sort((x, y) => x.d.localeCompare(y.d));
+  const o = { v: 1, app: "house-plants", ready: true, backup: okDate(d.backup) ? d.backup : null,
+    plants: d.plants.map(p => ({ id: id(p.id), name: str(p.name, 60) || "Unnamed plant", type: str(p.type, 40), room: str(p.room, 40), light: str(p.light, 40), pot: POTS[p.pot] ? p.pot : "clay", drain: ["yes", "no"].includes(p.drain) ? p.drain : "", own: +p.own >= 1 && +p.own <= 365 ? Math.round(+p.own) : null, notes: str(p.notes), water: dates(p.water), fed: dates(p.fed), repot: dates(p.repot), wait: okDate(p.wait) ? p.wait : null,
+      adj: +p.adj >= .4 && +p.adj <= 4 ? +p.adj : 1, damp: !!p.damp, parent: str(p.parent, 40), shots: shots(p.shots) })),
+    cuttings: (Array.isArray(d.cuttings) ? d.cuttings : []).filter(c => c && okDate(c.start)).map(c => ({ id: id(c.id), name: str(c.name, 60) || "Cutting", type: str(c.type, 40), way: c.way === "soil" ? "soil" : "water", start: c.start, rooted: okDate(c.rooted) ? c.rooted : null, fresh: dates(c.fresh), notes: str(c.notes), parent: str(c.parent, 40), shots: shots(c.shots) })) };
+  /* A parent must exist, and nobody can be their own ancestor */
+  const by = Object.fromEntries(o.plants.map(p => [p.id, p])); [...o.plants, ...o.cuttings].forEach(p => { if (!by[p.parent]) p.parent = ""; let q = by[p.parent], n = 0; while (q && n++ < 200) { if (q === p) { p.parent = ""; break; } q = by[q.parent]; } });
+  return o;
+}
+let line = Promise.resolve();
+function save() { const d = JSON.parse(JSON.stringify({ ...db, app: "house-plants" })); line = line.then(() => store.save(d)).catch(() => toast("That didn't save. Back up from Setup now.")); return line; }
+
+/* ---------- 4. SCHEDULE ---------- */
+const last = p => p.water[p.water.length - 1];
+function guide(p, on = today()) { const base = TYPES[p.type] || 7, slow = Math.max(POTS[p.pot][1], p.drain === "no" ? 2 : 1); return Math.max(2, base * season(day(on).getMonth())[1] * (DRY.has(p.type) ? 1 + (slow - 1) * .25 : slow)); }
+const auto = (p, on) => Math.max(1, Math.round(guide(p, on) * p.adj));
+const every = p => p.own || auto(p, last(p) || today());
+/* When the soil was still damp and you watered later, move this plant's pace halfway toward what it really took */
+function water(p, d) {
+  if (p.damp && p.wait && !p.own && last(p) && d > last(p)) { const took = Math.min(gap(last(p), d), gap(last(p), p.wait) + 2), base = guide(p, last(p)); if (took > every(p)) p.adj = Math.min(4, (p.adj + took / base) / 2); }
+  addTo(p.water, d); if (last(p) === d) { p.wait = null; p.damp = false; }
+}
+function due(p) { const d = last(p) ? plus(last(p), every(p)) : today(); return p.wait && p.wait > d ? p.wait : d; }
+const overdue = p => gap(due(p), today());
+/* Your real rhythm: the middle of your last gaps in this season */
+function rhythm(p) { const s = season(day(today()).getMonth())[0], g = p.water.slice(1).map((d, i) => [d, gap(p.water[i], d)]).filter(([d]) => season(day(d).getMonth())[0] === s && gap(d, today()) < 200).map(x => x[1]).slice(-5).sort((a, b) => a - b); return g.length >= 3 ? g[g.length >> 1] : 0; }
+function when(p) { const n = -overdue(p); return !last(p) ? "No watering logged" : n < 0 ? n1(-n, "day") + " late" : n === 0 ? "Water today" : n === 1 ? "Tomorrow" : n < 7 ? day(due(p)).toLocaleDateString(undefined, { weekday: "long" }) : nice(due(p)); }
+const growing = () => { const m = new Date().getMonth(); return m >= 2 && m <= 8; };
+const feedDue = p => { const l = p.fed[p.fed.length - 1]; return growing() && (!l || plus(l, DRY.has(p.type) ? 60 : 30) <= today()); };
+const potDue = p => { const l = p.repot[p.repot.length - 1]; return !l || gap(l, today()) > 365; };
+function feeding(p) { if (!growing()) return "Not until spring"; const l = p.fed[p.fed.length - 1]; if (!l) return "Any time now"; const d = plus(l, DRY.has(p.type) ? 60 : 30); return d <= today() ? "Due now" : "Around " + short(d); }
+/* Cuttings: roots take longer when started from October to February */
+function stage(c) {
+  const [a, b] = rootsOf(c.type), slow = [9, 10, 11, 0, 1].includes(day(c.start).getMonth()) ? 1.5 : 1, from = plus(c.start, a * 7), to = plus(c.start, b * 7 * slow), pot = c.rooted ? plus(c.rooted, 14) : plus(to, 14), t = today(), len = c.type === "Pothos" ? "2 inches" : "1 to 2 inches";
+  const say = c.rooted ? (t >= pot ? "Ready to pot, if the roots are " + len + " long" : "Rooted. Pot it when the roots are " + len + " long") : t < from ? "Too early for roots" : t <= to ? "Roots could show any time" : "Should have roots by now";
+  return { from, to, pot, len, say, pc: Math.max(3, Math.min(100, c.rooted ? 85 + gap(c.rooted, t) : gap(c.start, t) / Math.max(1, gap(c.start, to)) * 80)) };
+}
+
+/* ---------- 5. SCREENS ---------- */
+const I = (d, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC = { drop: `<path fill="currentColor" d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>`, tick: `<path d="M5 12.500l4.500 4.500L19 7.500" stroke-width="3"/>`, leaf: `<path d="M5 19C4 10 9 4 20 4c0 11-6 16-15 15zM5 19l7-8"/>`, cut: `<path d="M8 10h8l-1 11H9zM12 10V5M12 7c0-3 2-4 5-4 0 3-2 4-5 4zM12 8C12 6 10 5 7 5c0 2 2 3 5 3z"/>`, set: `<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/>`, sun: `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/>`, moon: `<path fill="currentColor" d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/>`, back: `<path d="M15 5l-7 7 7 7"/>`, next: `<path d="M9 5l7 7-7 7"/>`, plus: `<path d="M12 5v14M5 12h14"/>` };
+const cover = o => o.shots.length ? o.shots[o.shots.length - 1].id : "";
+const pic = (o, cls = "ph", alt = "", id = cover(o)) => pics[id] ? `<img class="${cls}" src="${esc(pics[id])}" alt="${esc(alt)}">` : `<span class="${cls} noph">${I(IC.leaf, 44)}</span>`;
+let tab = "plants", openId = null, filter = "", drawn = "", sel = null; // sel: ids ticked while choosing several
+const get = id => db.plants.find(p => p.id === id);
+const byDue = () => [...db.plants].sort((a, b) => due(a).localeCompare(due(b)) || a.name.localeCompare(b.name));
+function render() {
+  drawn = today(); const p = openId && get(openId); if (openId && !p) openId = null;
+  const dark = root.dataset.mode === "dark", mode = `<button class="round" data-act="mode" aria-label="Switch to ${dark ? "light" : "dark"} mode">${I(dark ? IC.sun : IC.moon, 22)}</button>`;
+  const add = !sel && tab !== "setup" && db.ready && !p ? `<button class="round" data-act="${tab === "plants" ? "add" : "addcut"}" aria-label="Add">${I(IC.plus)}</button>` : "";
+  const wet = db.plants.filter(x => overdue(x) >= 0).length;
+  const say = !db.ready ? "" : sel ? "Tap the plants you're doing together" : p ? esc([p.type !== p.name && p.type, p.room].filter(Boolean).join(", ")) : tab === "plants" ? (wet ? `${n1(wet, "plant")} to check for water today` : db.plants.length ? "Nothing to water today" : "") : tab === "cuttings" ? "New plants on the way" : "";
+  $("#head").innerHTML = `<div class="top">${p ? `<button class="round" data-act="back" aria-label="Back">${I(IC.back)}</button>` : ""}<h1>${p ? esc(p.name) : !db.ready ? "House plants" : { plants: "House plants", cuttings: "Cuttings", setup: "Setup" }[tab]}</h1>${add}${mode}</div>${say ? `<p class="say">${say}</p>` : ""}`;
+  $("#app").innerHTML = !db.ready ? welcome() : p ? plantPage(p) : { plants: grid, cuttings, setup }[tab]();
+  $("#nav").innerHTML = sel ? `<div class="picks"><button data-act="unsel">Cancel</button><button data-act="selfed" ${sel.size ? "" : "disabled"}>Fertilized</button><button class="pri" data-act="selwater" ${sel.size ? "" : "disabled"}>Water ${sel.size || ""}</button></div>` : db.ready ? `<div>${[["plants", "Plants", IC.leaf], ["cuttings", "Cuttings", IC.cut], ["setup", "Setup", IC.set]].map(([k, n, i]) => `<button data-act="tab" data-id="${k}" ${tab === k ? 'aria-current="page"' : ""}>${I(i)}${n}</button>`).join("")}</div>` : "";
+}
+const welcome = () => `<div class="card"><h2>Set up your plants</h2><p>Your plants and photos are saved only on this phone. Add this app to your Home Screen before you start.</p><button class="btn pri" data-act="load">Load my plants file</button><button class="btn" data-act="empty">Start with no plants</button></div>`;
+function grid() {
+  if (!db.plants.length) return `<div class="card"><h2>Add your first plant</h2><p>Take its photo, pick the type and say when you last watered it.</p><button class="btn pri" data-act="add">Add plant</button></div>`;
+  const rooms = [...new Set(db.plants.map(p => p.room).filter(Boolean))].sort(), all = byDue(), wet = all.filter(p => overdue(p) >= 0);
+  if (filter && filter !== "due" && !rooms.includes(filter.slice(2))) filter = ""; if (filter === "due" && !wet.length) filter = "";
+  const L = filter === "due" ? wet : filter ? all.filter(p => p.room === filter.slice(2)) : all;
+  const month = YEAR[new Date().getMonth()], old = !db.backup || gap(db.backup, today()) >= 30;
+  return `${sel ? "" : `<button class="now" data-act="year"><span><b>${new Date().toLocaleDateString(undefined, { month: "long" })}: ${month[1][0].toLowerCase()}</b><span class="soft">See this month's care</span></span>${I(IC.next, 20)}</button>`}<div class="chips">${sel ? "" : `<button data-act="several">Water several</button>`}${[["", "All " + all.length], ...(wet.length ? [["due", "Needs water " + wet.length]] : []), ...rooms.map(r => ["r:" + r, r])].map(([k, n]) => `<button data-act="filter" data-id="${esc(k)}" aria-pressed="${k === filter}">${esc(n)}</button>`).join("")}</div>
+  ${sel ? `<button class="btn" style="margin:0 0 14px" data-act="selall" data-ids="${L.map(p => p.id).join(" ")}">Select ${L.every(p => sel.has(p.id)) ? "none" : "all " + L.length}</button>` : filter === "due" && L.length > 1 ? `<button class="btn pri" style="margin:0 0 14px" data-act="all">Mark all ${L.length} watered today</button>` : ""}
+  <div class="grid">${L.map(p => { const o = overdue(p), done = last(p) === today(); return `<div class="tile ${sel && sel.has(p.id) ? "on" : ""}"><button class="open" data-act="${sel ? "pick" : "open"}" data-id="${p.id}" ${sel ? `aria-pressed="${sel.has(p.id)}"` : ""}>${pic(p)}<span class="t"><b>${esc(p.name)}</b><span class="d"><span>Last</span><span>${last(p) ? short(last(p)) : "Not logged"}</span></span><span class="d"><span>Next</span><span>${o >= 0 ? "Now" : short(due(p))}</span></span></span></button>${o >= 0 ? `<span class="tag ${o ? "" : "t0"}">${last(p) ? (o ? n1(o, "day") + " late" : "Today") : "New"}</span>` : ""}${sel ? `<span class="wet box">${sel.has(p.id) ? I(IC.tick) : ""}</span>` : `<button class="wet ${done ? "done" : ""}" data-act="${done ? "open" : "water"}" data-id="${p.id}" aria-label="${done ? esc(p.name) + ", watered today" : "Mark " + esc(p.name) + " watered"}">${I(done ? IC.tick : IC.drop)}</button>`}</div>`; }).join("")}</div>
+  ${old && !sel ? `<div class="card" style="margin-top:14px"><p>${db.backup ? "Your last backup was " + short(db.backup) + "." : "You haven't backed up yet."} Your plants exist only on this phone.</p><button class="btn" data-act="backup">Back up now</button></div>` : ""}`;
+}
+function plantPage(p) {
+  const e = every(p), r = rhythm(p), o = overdue(p), s = season(day(last(p) || today()).getMonth())[0], cal = auto(p, last(p) || today()), kids = [...db.plants, ...db.cuttings].filter(x => x.parent === p.id), mum = get(p.parent);
+  return `${pics[cover(p)] ? pic(p, "hero", p.name) : `<button class="btn" style="margin:0 0 14px" data-act="photo" data-id="${p.id}">Add a photo</button>`}
+  <div class="card"><div class="facts"><div><span class="soft">Last watered</span><b>${last(p) ? short(last(p)) : "Not logged"}</b></div><div><span class="soft">Next watering</span><b class="${o > 0 && last(p) ? "late" : ""}">${last(p) ? short(due(p)) : "Now"}</b></div></div>
+  <p class="soft">${last(p) ? esc(when(p)) + ". " : ""}${p.own ? `Every ${n1(e, "day")}, set by you.` : `About every ${n1(e, "day")}: ${esc((p.type || "typical houseplant").toLowerCase())}, ${POTS[p.pot][0].toLowerCase()} pot${p.drain === "no" ? " with no drainage" : ""}, ${s.toLowerCase()}${p.adj !== 1 ? ", adjusted to how this plant has been drying out" : ""}.`} Feel the soil first.</p>
+  ${last(p) !== today() ? `<button class="btn pri" data-act="water" data-id="${p.id}">Watered today</button>` : ""}
+  <div class="pair">${o >= 0 ? `<button class="btn" data-act="damp" data-id="${p.id}">Still damp, wait 2 days</button>` : ""}<button class="btn" data-act="past" data-id="${p.id}">Watered another day</button></div>
+  ${r && Math.abs(r - e) >= 2 ? `<div class="tip"><b>You've been watering this about every ${n1(r, "day")}</b>The current schedule is ${e}.<br><button class="link" data-act="adopt" data-id="${p.id}" data-n="${r}">Use ${n1(r, "day")}</button></div>` : ""}
+  ${p.own && p.own !== cal ? `<button class="link" data-act="auto" data-id="${p.id}">Go back to the seasonal schedule (${n1(cal, "day")} now)</button>` : ""}${!p.own && p.adj !== 1 ? `<button class="link" data-act="reset" data-id="${p.id}">Go back to the starting estimate</button>` : ""}</div>
+  <div class="card"><h2>Photos over time</h2><div class="strip">${p.shots.map((h, i) => pics[h.id] ? `<button data-act="shot" data-id="${p.id}" data-h="${h.id}"><img src="${esc(pics[h.id])}" alt="${esc(p.name)}, ${nice(h.d)}"><span>${day(h.d).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</span></button>` : "").join("")}</div><button class="btn" data-act="photo" data-id="${p.id}">Add a new photo</button></div>
+  ${mum || kids.length ? `<div class="card"><h2>Family</h2>${mum ? `<p class="soft" style="margin:0">Grown from</p>${kin(mum)}` : ""}${kids.length ? `<p class="soft" style="margin:8px 0 0">${kids.length === 1 ? "Offshoot" : "Offshoots"}</p>${kids.map(kin).join("")}` : ""}</div>` : ""}
+  <div class="card"><h2>Care</h2><dl><dt>Room</dt><dd>${esc(p.room || "Not set")}</dd><dt>Light</dt><dd>${esc(p.light || "Not set")}</dd><dt>Pot</dt><dd>${POTS[p.pot][0]}</dd><dt>Drainage hole</dt><dd>${{ yes: "Yes", no: "No", "": "Not set" }[p.drain]}</dd><dt>Fertilizer</dt><dd>${feeding(p)}</dd><dt>Last fed</dt><dd>${p.fed.length ? short(p.fed[p.fed.length - 1]) : "Not logged"}</dd><dt>Last repotted</dt><dd>${p.repot.length ? nice(p.repot[p.repot.length - 1]) : "Not logged"}</dd></dl>
+  <div class="pair"><button class="btn" data-act="fed" data-id="${p.id}">Fertilized today</button><button class="btn" data-act="repot" data-id="${p.id}">Repotted today</button></div></div>
+  ${p.notes ? `<div class="card"><h2>Notes</h2><p style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0">${esc(p.notes)}</p></div>` : ""}
+  <div class="card"><h2>History</h2><ul class="log">${[...p.water.map(d => [d, "Watered", "water"]), ...p.fed.map(d => [d, "Fertilized", "fed"]), ...p.repot.map(d => [d, "Repotted", "repot"])].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 20).map(([d, w, k]) => `<li><span class="g">${nice(d)}<br><span class="soft">${w}</span></span><button class="link" data-act="unlog" data-id="${p.id}" data-k="${k}" data-d="${d}" aria-label="Remove ${w} ${nice(d)}">Remove</button></li>`).join("") || "<li>Nothing logged yet.</li>"}</ul></div>
+  <button class="btn" data-act="cutfrom" data-id="${p.id}">Start a cutting from this plant</button><button class="btn" data-act="edit" data-id="${p.id}">Edit plant</button><button class="btn bad" data-act="del" data-id="${p.id}">Delete plant</button>`;
+}
+const kin = x => { const c = !db.plants.includes(x); return `<button class="kin" data-act="${c ? "tab" : "open"}" data-id="${c ? "cuttings" : x.id}">${pic(x)}<span><b>${esc(x.name)}</b>${c ? `<span class="soft">Cutting</span>` : ""}</span></button>`; };
+function family() {
+  const all = [...db.plants, ...db.cuttings], kids = p => all.filter(x => x.parent === p.id), tops = db.plants.filter(p => !p.parent && kids(p).length); if (!tops.length) return "";
+  const tree = p => kin(p) + (kids(p).length ? `<div class="kids">${kids(p).map(tree).join("")}</div>` : "");
+  return `<div class="card" style="margin-top:14px"><h2>Family tree</h2>${tops.map(tree).join("")}</div>`;
+}
+function cuttings() {
+  return db.cuttings.map(c => { const s = stage(c), lf = c.fresh[c.fresh.length - 1] || c.start, wd = gap(lf, today()); return `<div class="card"><div class="cut">${pic(c)}<div><h2 style="margin:0">${esc(c.name)}</h2><p class="soft" style="margin:2px 0 0">In ${c.way} since ${short(c.start)}, ${n1(Math.floor(gap(c.start, today()) / 7), "week")}</p></div></div>
+    <div class="bar"><i style="width:${s.pc}%"></i></div><p><b>${s.say}</b></p>
+    <dl><dt>Roots likely</dt><dd>${c.rooted ? "Seen " + short(c.rooted) : short(s.from) + " to " + short(s.to)}</dd><dt>Pot around</dt><dd>${s.pot <= today() ? "Now, if roots are " + s.len : short(s.pot)}</dd>${c.way === "water" ? `<dt>Water changed</dt><dd class="${wd >= 7 ? "late" : ""}">${c.fresh.length ? (wd ? n1(wd, "day") + " ago" : "Today") : "Not logged"}</dd>` : ""}</dl>${get(c.parent) ? `<p class="soft" style="margin:10px 0 0">From ${esc(get(c.parent).name)}</p>` : ""}${c.notes ? `<p class="soft" style="margin-top:10px">${esc(c.notes)}</p>` : ""}
+    <div class="pair">${c.rooted ? "" : `<button class="btn" data-act="rooted" data-id="${c.id}">Roots showing</button>`}${c.way === "water" ? `<button class="btn" data-act="fresh" data-id="${c.id}">Changed water</button>` : ""}<button class="btn pri" data-act="potted" data-id="${c.id}">Potted it</button><button class="btn" data-act="editcut" data-id="${c.id}">Edit</button></div></div>`; }).join("") + (db.cuttings.length ? `<p class="soft">Dates are typical ranges, and winter is slower. Go by the roots: about 1 to 2 inches long is ready for soil.</p>` : `<div class="card"><h2>Growing a new plant?</h2><p>Add a cutting and you'll see when to expect roots and when to pot it.</p></div>`) + `<button class="btn pri" data-act="addcut">Add cutting</button>` + family();
+}
+function setup() {
+  return `<div class="card"><h2>Your data</h2><p class="soft">Saved only on this phone. ${db.backup ? "Last backup " + nice(db.backup) + "." : "Not backed up yet."}</p><button class="btn" data-act="backup">Back up plants and photos</button><button class="btn" data-act="load">Restore from a file</button><button class="btn bad" data-act="wipe">Erase everything</button></div>
+  <div class="card"><h2>How the schedule works</h2><p style="margin:0">Each plant starts from its type: about a week for most, three weeks or more for succulents. Glazed pots and pots with no drainage hole wait longer. Spring and summer are shorter than fall and winter. These are estimates. Once you've logged a few waterings, the app suggests your real rhythm. When you tap "Still damp", it stretches that plant's schedule to match.</p></div>
+  <div class="card"><h2>Care through the year</h2><p>What to do each month, from fertilizing to repotting.</p><button class="btn" data-act="year">See the year</button></div>`;
+}
+
+/* ---------- 6. SHEETS ---------- */
+const dlg = $("#dlg"); let onYes = null, onSubmit = null;
+function sheet(title, html) { dlg.innerHTML = `<div class="top"><h2 id="dt">${esc(title)}</h2><button class="round" data-act="close" aria-label="Close">×</button></div>${html}`; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
+function ask(t, text, yes, fn) { onYes = fn; sheet(t, `<p>${esc(text)}</p><button class="btn bad" data-act="yes">${esc(yes)}</button><button class="btn" data-act="close">Cancel</button>`); }
+const opts = (o, v) => o.map(([k, n]) => `<option value="${esc(k)}" ${String(k) === String(v ?? "") ? "selected" : ""}>${esc(n)}</option>`).join("");
+const typeOpts = v => opts([["", "Not listed"], ...[...new Set([...Object.keys(TYPES), v].filter(Boolean))].sort().map(t => [t, t])], v);
+/* Any plant but itself and its own descendants */
+function parentPick(o, self) {
+  const bad = new Set(self ? [self.id] : []); let n; do { n = bad.size; db.plants.forEach(p => bad.has(p.parent) && bad.add(p.id)); } while (bad.size > n);
+  const L = db.plants.filter(p => !bad.has(p.id)).sort((a, b) => a.name.localeCompare(b.name)); return L.length ? `<label>Grown from<select name="parent">${opts([["", "Not from one of my plants"], ...L.map(p => [p.id, p.name])], o.parent)}</select></label>` : "";
+}
+function plantForm(p) {
+  const o = p || { name: "", type: "", room: "", light: "", pot: "clay", drain: "", own: null, parent: "", notes: "" }, rooms = [...new Set(db.plants.map(x => x.room).filter(Boolean))];
+  sheet(p ? "Edit plant" : "Add plant", `<form><label>Name<input name="name" required maxlength="60" autocomplete="off" value="${esc(o.name)}"></label>
+  <label>Type<select name="type">${typeOpts(o.type)}</select></label><div class="pair"><label>Pot<select name="pot">${opts(Object.entries(POTS).map(([k, v]) => [k, v[0]]), o.pot)}</select></label><label>Drainage hole<select name="drain">${opts([["", "Not sure"], ["yes", "Yes"], ["no", "No"]], o.drain)}</select></label></div>
+  <div class="pair"><label>Room<input name="room" maxlength="40" list="rooms" autocomplete="off" value="${esc(o.room)}"></label><label>Light<select name="light">${opts([["", "Not set"], ...["Bright direct", "Bright indirect", "Medium", "Low"].map(x => [x, x])], o.light)}</select></label></div><datalist id="rooms">${rooms.map(r => `<option value="${esc(r)}">`).join("")}</datalist>
+  ${p ? "" : `<label>Last watered<input type="date" name="last" max="${today()}" value="${today()}"></label>`}
+  <label>Days between waterings<input name="own" inputmode="numeric" value="${o.own || ""}" placeholder="Blank: worked out by season"></label>${parentPick(o, p)}<label>Notes<textarea name="notes" maxlength="1000">${esc(o.notes)}</textarea></label><button class="btn pri">${p ? "Save changes" : "Add plant"}</button></form>`);
+  onSubmit = f => {
+    const own = f.own.trim() ? Math.round(+f.own) : null; if (own !== null && !(own >= 1 && own <= 365)) return toast("Days between waterings should be 1 to 365."); if (!f.name.trim()) return toast("Give the plant a name."); if (f.last && f.last > today()) return toast("Last watered can't be in the future.");
+    const v = { name: f.name.trim(), type: f.type, pot: f.pot, drain: f.drain, room: f.room.trim(), light: f.light, own, parent: f.parent || "", notes: f.notes.trim() };
+    if (p) Object.assign(p, v); else { const n = { id: uid(), ...v, water: f.last ? [f.last] : [], fed: [], repot: [], wait: null, damp: false, adj: 1, shots: [] }; db.plants.push(n); openId = n.id; tab = "plants"; scrollTo(0, 0); }
+    dlg.close(); commit(p ? "Changes saved." : "Added. Now give it a photo.");
+  };
+}
+function cutForm(c, from) {
+  const o = c || { name: from ? (from.name + " cutting").slice(0, 60) : "", type: from ? from.type : "Pothos", way: from ? rootsOf(from.type)[2] : "water", start: today(), parent: from ? from.id : "", notes: "" };
+  sheet(c ? "Edit cutting" : "Add cutting", `<form><label>Name<input name="name" required maxlength="60" autocomplete="off" value="${esc(o.name)}"></label><label>Type<select name="type">${typeOpts(o.type)}</select></label><div class="pair"><label>Growing in<select name="way">${opts([["water", "Water"], ["soil", "Soil"]], o.way)}</select></label><label>Started<input type="date" name="start" required max="${today()}" value="${o.start}"></label></div>${parentPick(o)}<label>Notes<textarea name="notes" maxlength="1000">${esc(o.notes)}</textarea></label><button class="btn pri">Save cutting</button>${c ? `<div class="pair"><button type="button" class="btn" data-act="photo" data-id="${c.id}">Add photo</button><button type="button" class="btn bad" data-act="delcut" data-id="${c.id}">Delete</button></div>` : ""}</form>`);
+  onSubmit = f => { if (!f.name.trim() || !okDate(f.start) || f.start > today()) return toast("Check the name and start date."); const v = { name: f.name.trim(), type: f.type, way: f.way, start: f.start, parent: f.parent || "", notes: f.notes.trim() }; if (c) Object.assign(c, v); else db.cuttings.push({ id: uid(), ...v, rooted: null, fresh: [], shots: [] }); dlg.close(); tab = "cuttings"; openId = null; commit("Saved."); };
+}
+/* This month first, then the rest of the year */
+function year() {
+  const m = new Date().getMonth(), name = i => new Date(2026, i, 1).toLocaleDateString(undefined, { month: "long" });
+  const who = k => { const L = db.plants.filter(k === "feed" ? feedDue : potDue); return L.length ? `<p class="soft" style="margin:6px 0 0">${k === "feed" ? "Due for a feed" : "No repotting logged in the past year"}: ${esc(L.slice(0, 6).map(p => p.name).join("; "))}${L.length > 6 ? ` and ${L.length - 6} more` : ""}</p>` : ""; };
+  sheet(name(m), `<p class="soft" style="margin:0">${YEAR[m][0]}</p>${YEAR[m].slice(1).map(([b, s, k]) => `<div class="tip"><b>${b}</b>${s}${k ? who(k) : ""}</div>`).join("")}<h2 style="margin:26px 0 4px;font-size:20px">Coming up</h2>${[...Array(11)].map((_, i) => (m + 1 + i) % 12).map(i => `<details><summary>${name(i)}<span class="soft">${YEAR[i][0]}</span></summary>${YEAR[i].slice(1).map(([b, s]) => `<div class="tip"><b>${b}</b>${s}</div>`).join("")}</details>`).join("")}`);
+}
+
+/* ---------- 7. SAVING A BACKUP FILE ---------- */
+async function give(files) {
+  if (navigator.canShare && navigator.canShare({ files })) { try { await navigator.share({ files }); return true; } catch (e) { if (e.name === "AbortError") return false; } }
+  for (const f of files) { const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); } return true;
+}
+
+/* ---------- 8. PHOTOS ---------- */
+async function shrink(file) { const u = URL.createObjectURL(file); try { const m = new Image(); m.src = u; await m.decode(); const k = Math.min(1, 1000 / Math.max(m.width, m.height)), c = document.createElement("canvas"); c.width = Math.round(m.width * k); c.height = Math.round(m.height * k); c.getContext("2d").drawImage(m, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", .82); } finally { URL.revokeObjectURL(u); } }
+async function keepPic(id, url) { try { await store.putPhoto(id, url); pics[id] = url; return true; } catch (e) { toast("The photo didn't save. Your phone may be low on space."); return false; } }
+const shotIds = d => new Set([...d.plants, ...d.cuttings].flatMap(o => o.shots.map(h => h.id)));
+let snapFor = null;
+$("#snap").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; let u; try { u = await shrink(f); } catch (_) { return toast("That photo couldn't be opened."); } const o = get(snapFor) || cut(snapFor); if (!o) return; const id = uid(); if (!await keepPic(id, u)) return; o.shots.push({ id, d: today() }); if (dlg.open) dlg.close(); commit("Photo saved."); };
+$("#load").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return; let d, ph = {};
+  try { const raw = JSON.parse(await f.text()); d = clean(raw); const ids = shotIds(d); Object.entries(raw.photos || {}).forEach(([k, v]) => { if (ids.has(k) && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) ph[k] = v; }); } catch (_) { return toast("That isn't a plants file."); }
+  const go = async () => { try { await store.replace(JSON.parse(JSON.stringify(d)), ph); db = d; pics = ph; openId = null; tab = "plants"; render(); toast(`${n1(d.plants.length, "plant")} loaded.`); } catch (_) { toast("That didn't load. Your phone may be low on space."); } };
+  db.ready && (db.plants.length || db.cuttings.length) ? ask("Replace what's here?", `This file has ${n1(d.plants.length, "plant")}. It replaces everything in the app now.`, "Replace", go) : go();
+};
+
+/* ---------- 9. ACTIONS ---------- */
+let tt; function toast(m, undo) { const t = $("#toast"); t.innerHTML = "<span></span>"; t.firstChild.textContent = m; if (undo) { const b = document.createElement("button"); b.textContent = "Undo"; b.onclick = () => { t.hidden = true; undo(); }; t.append(b); } (dlg.open ? dlg : document.body).append(t); t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, undo ? 7000 : 4000); }
+dlg.addEventListener("close", () => { onSubmit = onYes = null; document.body.append($("#toast")); });
+function commit(msg, undo) { save(); render(); if (msg) toast(msg, undo); }
+/* Change something, with one tap to put it back */
+function change(msg, fn) { const was = JSON.stringify(db); fn(); commit(msg, () => { db = JSON.parse(was); commit("Undone."); }); }
+const addTo = (a, d) => { if (!a.includes(d)) { a.push(d); a.sort(); } };
+const cut = id => db.cuttings.find(c => c.id === id);
+const act = {
+  tab(b) { if (dlg.open) dlg.close(); sel = null; tab = b.id; openId = null; render(); scrollTo(0, 0); }, open(b) { act.y = scrollY; openId = b.id; render(); scrollTo(0, 0); }, back() { openId = null; render(); scrollTo(0, act.y || 0); },
+  filter(b) { filter = b.id; render(); }, mode() { const m = root.dataset.mode === "dark" ? "light" : "dark"; root.dataset.mode = m; try { localStorage.setItem("house-plants-mode", m); } catch (e) {} paint(); render(); },
+  load() { $("#load").click(); }, empty() { db = { ...db, ready: true }; commit(); },
+  add() { plantForm(); }, edit(b) { plantForm(get(b.id)); }, addcut() { cutForm(); }, editcut(b) { cutForm(cut(b.id)); },
+  water(b) { const p = get(b.id); change(`${p.name} watered.`, () => water(p, today())); },
+  all() { const L = db.plants.filter(p => overdue(p) >= 0); change(`${n1(L.length, "plant")} watered.`, () => L.forEach(p => water(p, today()))); },
+  past(b) { const p = get(b.id); sheet("Watered on", `<form><label>Date<input type="date" name="d" required max="${today()}" value="${plus(today(), -1)}"></label><button class="btn pri">Save</button></form>`); onSubmit = f => { if (!okDate(f.d) || f.d > today()) return toast("Pick today or an earlier day."); dlg.close(); change("Saved.", () => water(p, f.d)); }; },
+  damp(b) { const p = get(b.id); change(`${p.name} moved to ${short(plus(today(), 2))}.`, () => { p.wait = plus(today(), 2); p.damp = true; }); },
+  adopt(b) { change(`Now every ${n1(+b.n, "day")}.`, () => { const p = get(b.id); p.own = null; p.adj = Math.max(.4, Math.min(4, +b.n / guide(p, last(p)))); }); }, reset(b) { change("Back to the starting estimate.", () => { get(b.id).adj = 1; }); }, auto(b) { change("Back on the seasonal schedule.", () => { get(b.id).own = null; }); },
+  fed(b) { change("Fertilizer logged.", () => addTo(get(b.id).fed, today())); }, repot(b) { change("Repotting logged.", () => addTo(get(b.id).repot, today())); },
+  unlog(b) { change("Removed.", () => { const p = get(b.id); p[b.k] = p[b.k].filter(d => d !== b.d); }); },
+  del(b) { const p = get(b.id); ask(`Delete ${p.name}?`, "Its history goes too.", "Delete", () => { openId = null; change(`${p.name} deleted.`, () => { db.plants = db.plants.filter(x => x !== p); [...db.plants, ...db.cuttings].forEach(x => { if (x.parent === p.id) x.parent = p.parent; }); }); }); },
+  photo(b) { snapFor = b.id; $("#snap").click(); },
+  shot(b) { const p = get(b.id), h = p.shots.find(x => x.id === b.h); sheet(nice(h.d), `<img class="hero" src="${esc(pics[h.id])}" alt="${esc(p.name)}">${p.shots.length > 1 ? `<button class="btn bad" data-act="unshot" data-id="${p.id}" data-h="${h.id}">Remove this photo</button>` : ""}`); },
+  unshot(b) { dlg.close(); change("Photo removed.", () => { const p = get(b.id); p.shots = p.shots.filter(h => h.id !== b.h); }); },
+  several() { sel = new Set(); render(); }, unsel() { sel = null; render(); }, pick(b) { sel.has(b.id) ? sel.delete(b.id) : sel.add(b.id); render(); },
+  selall(b) { const ids = b.ids.split(" "), all = ids.every(i => sel.has(i)); ids.forEach(i => all ? sel.delete(i) : sel.add(i)); render(); },
+  selwater() { const L = [...sel].map(get).filter(Boolean); sheet(`Water ${n1(L.length, "plant")}`, `<form><label>When<input type="date" name="d" required max="${today()}" value="${today()}"></label><button class="btn pri">Mark watered</button></form>`); onSubmit = f => { if (!okDate(f.d) || f.d > today()) return toast("Pick today or an earlier day."); dlg.close(); sel = null; change(`${n1(L.length, "plant")} watered.`, () => L.forEach(p => water(p, f.d))); }; },
+  selfed() { const L = [...sel].map(get).filter(Boolean); sel = null; change(`${n1(L.length, "plant")} fertilized.`, () => L.forEach(p => addTo(p.fed, today()))); },
+  year, cutfrom(b) { cutForm(null, get(b.id)); },
+  rooted(b) { change("Roots logged.", () => { cut(b.id).rooted = today(); }); }, fresh(b) { change("Water change logged.", () => addTo(cut(b.id).fresh, today())); },
+  potted(b) { const c = cut(b.id); ask(`Move ${c.name} to your plants?`, "It leaves Cuttings and joins the grid as a new plant, potted and watered today.", "Move it", () => { change("Moved to your plants.", () => { db.cuttings = db.cuttings.filter(x => x !== c); db.plants.push({ id: c.id, name: c.name, type: c.type, room: "", light: "", pot: "clay", drain: "", own: null, notes: c.notes, water: [today()], fed: [], repot: [today()], wait: null, damp: false, adj: 1, parent: c.parent, shots: c.shots }); }); tab = "plants"; openId = c.id; render(); scrollTo(0, 0); }); },
+  delcut(b) { const c = cut(b.id); dlg.close(); change(`${c.name} deleted.`, () => { db.cuttings = db.cuttings.filter(x => x !== c); }); },
+  backup() { const d = { ...db, app: "house-plants", backup: today(), photos: pics }; give([new File([JSON.stringify(d)], `plants-backup-${today()}.json`, { type: "application/json" })]).then(ok => { if (ok) { db.backup = today(); commit("Backup made."); } }); },
+  wipe() { ask("Erase everything?", "Every plant, photo and date is removed from this phone. Back up first if you want to keep them.", "Erase", async () => { await store.replace({ v: 1, app: "house-plants", plants: [], cuttings: [], ready: false }, {}); db = { v: 1, plants: [], cuttings: [], backup: null, ready: false }; pics = {}; openId = null; tab = "plants"; render(); }); },
+  close() { dlg.close(); }, yes() { const f = onYes; dlg.close(); f && f(); }
+};
+document.addEventListener("click", e => { if (e.target === dlg) return dlg.close(); const b = e.target.closest("[data-act]"); if (b) act[b.dataset.act](b.dataset); });
+dlg.addEventListener("submit", e => { e.preventDefault(); if (onSubmit) onSubmit(Object.fromEntries(new FormData(e.target))); });
+
+/* ---------- 10. START ---------- */
+const paint = () => $("meta[name=theme-color]").content = root.dataset.mode === "dark" ? "#0f3a27" : "#14573a";
+try { root.dataset.mode = localStorage.getItem("house-plants-mode") || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"); } catch (e) { root.dataset.mode = "light"; } paint();
+(async () => {
+  try { const d = await store.load(); if (d && d.ready) db = clean(d); pics = await store.photos(); } catch (e) { $("#app").innerHTML = `<div class="card"><h2>This window can't open your plants</h2><p>Open the app from its Home Screen icon. If you already did, close it fully and try again. Nothing has been erased.</p></div>`; return; }
+  /* Drop photos nothing points to any more */
+  const used = shotIds(db); Object.keys(pics).filter(k => !used.has(k)).forEach(k => { delete pics[k]; store.dropPhoto(k).catch(() => {}); });
+  render(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+})();
+const tick = () => { if (drawn && drawn !== today() && !dlg.open) render(); }; setInterval(tick, 60000); document.addEventListener("visibilitychange", tick);
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
